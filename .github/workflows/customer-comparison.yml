@@ -1,0 +1,14 @@
+name: Customer comparison
+on:
+  pull_request:
+    branches: [main]
+permissions:
+  contents: read
+jobs:
+  browser:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+      - name: Exercise the public form in installed Chrome
+        run: python3 tests/web/test_comparison_browser.py -v
